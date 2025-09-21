@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Solutions - Transform Your Business</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Liquid Glass Effect */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 24px;
+            box-shadow: 
+                0 8px 32px rgba(0, 123, 255, 0.15),
+                inset 0 1px 0 rgba(255,255,255,0.2),
+                0 0 80px rgba(0, 123, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 12px 48px rgba(0, 123, 255, 0.25),
+                inset 0 1px 0 rgba(255,255,255,0.3),
+                0 0 120px rgba(0, 123, 255, 0.2);
+        }
+
+        /* Animated Background */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            background: radial-gradient(ellipse at center, rgba(0, 123, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .floating-orbs {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            left: -200px;
+            top: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            right: -150px;
+            bottom: -150px;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(100px, -100px) rotate(120deg); }
+            66% { transform: translate(-100px, 100px) rotate(240deg); }
+        }
+
+        /* Content Styling */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffff, #0080ff, #00ffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            animation: gradient 3s ease infinite;
+            text-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00ffff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Comparison Section */
+        .comparison-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(0, 123, 255, 0.05), transparent);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comparison-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .service-type {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .price-comparison {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+
+        .price-item {
+            text-align: center;
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .traditional { color: #ff6b6b; }
+        .ai-solution { color: #4ecdc4; }
+
+        .savings-badge {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            padding: 1rem;
+            border-radius: 16px;
+            margin-top: 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(86, 171, 47, 0.3);
+        }
+
+        .savings-amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .roi-value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #00ff88;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 4rem 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            padding: 1.5rem;
+            border-left: 3px solid #00ffff;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #00ffff;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
+            border-radius: 50px;
+            text-decoration: none;
+            color: #0a0e27;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 255, 255, 0.4);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .stats-grid,
+            .comparison-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="floating-orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container fade-in">
+            <h1>AI-Powered Business Revolution</h1>
+            <p class="subtitle">Transform Your Customer Service with Intelligent Automation</p>
+            
+            <!-- Key Stats -->
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Average Cost Reduction</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Availability</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-value">4+</div>
+                    <div class="stat-label">Languages Supported</div>
+                </div>
+            </div>
+            
+            <!-- Payment Summary Section -->
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem;" class="glass-card">
+                <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, #00ffff, #0080ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">📊 Investment Summary</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <!-- What You Get -->
+                    <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 12px; border-left: 3px solid #00ffff;">
+                        <h3 style="color: #00ffff; margin-bottom: 1rem;">✨ What You Get</h3>
+                        <div style="text-align: left; color: rgba(255,255,255,0.8);">
+                            <div style="margin-bottom: 0.5rem;">✅ AI Chat Bot (24/7)</div>
+                            <div style="margin-bottom: 0.5rem;">✅ AI Receptionist</div>
+                            <div style="margin-bottom: 0.5rem;">✅ 4+ Language Support</div>
+                            <div style="margin-bottom: 0.5rem;">✅ CRM Integration</div>
+                            <div style="margin-bottom: 0.5rem;">✅ Real-time Analytics</div>
+                            <div>✅ Unlimited Conversations</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Your Investment -->
+                    <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 12px; border-left: 3px solid #feca57;">
+                        <h3 style="color: #feca57; margin-bottom: 1rem;">💰 Your Investment</h3>
+                        <div style="text-align: left; color: rgba(255,255,255,0.8);">
+                            <div style="margin-bottom: 0.8rem;">
+                                <strong>Initial Setup:</strong> $4,000 (one-time)
+                            </div>
+                            <div style="margin-bottom: 0.8rem;">
+                                <strong>Monthly Service:</strong> From $1,275/mo
+                            </div>
+                            <div style="font-size: 1.2rem; color: #feca57; font-weight: 700; margin-top: 1rem;">
+                                Total First Year: ~$19,300
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Your Savings -->
+                    <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 136, 0.05)); border-radius: 12px; border: 2px solid #00ff88;">
+                        <h3 style="color: #00ff88; margin-bottom: 1rem;">🚀 Your Annual Savings</h3>
+                        <div style="text-align: left; color: rgba(255,255,255,0.9);">
+                            <div style="margin-bottom: 0.8rem;">
+                                Chat Support: <strong style="color: #00ff88;">$31,650</strong>
+                            </div>
+                            <div style="margin-bottom: 0.8rem;">
+                                Call Center: <strong style="color: #00ff88;">$25,500</strong>
+                            </div>
+                            <div style="margin-bottom: 0.8rem;">
+                                Languages: <strong style="color: #00ff88;">$44,400</strong>
+                            </div>
+                            <div style="border-top: 1px solid rgba(255,255,255,0.3); padding-top: 0.8rem; margin-top: 0.8rem;">
+                                <div style="font-size: 1.4rem; font-weight: 800; color: #00ff88; text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);">
+                                    TOTAL: $101,550 SAVED
+                                </div>
+                                <div style="font-size: 0.9rem; margin-top: 0.3rem;">
+                                    ROI: <span style="color: #00ff88; font-weight: 700;">526%</span> in Year 1
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Decision Time -->
+                <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); border-radius: 20px; border: 2px solid rgba(102, 126, 234, 0.5);">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: #fff; text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);">
+                        🤔 Ready to Save $101,550 Per Year?
+                    </h2>
+                    <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem;">
+                        Join the AI revolution and transform your business today!
+                    </p>
+                    
+                    <div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;">
+                        <button onclick="showYesPage()" style="
+                            padding: 1.5rem 4rem;
+                            font-size: 1.8rem;
+                            font-weight: 800;
+                            background: linear-gradient(135deg, #00ff88, #00cc70);
+                            border: none;
+                            border-radius: 50px;
+                            color: #0a0e27;
+                            cursor: pointer;
+                            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.4);
+                            transition: all 0.3s ease;
+                            text-transform: uppercase;
+                            letter-spacing: 2px;
+                        " onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 15px 50px rgba(0, 255, 136, 0.6)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 10px 40px rgba(0, 255, 136, 0.4)'">
+                            ✅ YES, I'M IN!
+                        </button>
+                        
+                        <button onclick="showNoPage()" style="
+                            padding: 1.5rem 3rem;
+                            font-size: 1.3rem;
+                            font-weight: 700;
+                            background: linear-gradient(135deg, #ff6b6b, #ff5252);
+                            border: none;
+                            border-radius: 50px;
+                            color: #fff;
+                            cursor: pointer;
+                            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.3);
+                            transition: all 0.3s ease;
+                            text-transform: uppercase;
+                            letter-spacing: 1px;
+                        " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 15px 50px rgba(255, 107, 107, 0.5)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 10px 40px rgba(255, 107, 107, 0.3)'">
+                            ❌ No Thanks
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Success Page (Hidden Initially) -->
+    <div id="yesPage" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%); z-index: 9999; overflow: auto;">
+        <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+            <div class="glass-card" style="max-width: 800px; padding: 3rem; text-align: center;">
+                <div style="font-size: 5rem; margin-bottom: 2rem;">🎉</div>
+                <h1 style="font-size: 3rem; background: linear-gradient(135deg, #00ff88, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1.5rem;">
+                    LEGENDARY DECISION!
+                </h1>
+                
+                <div style="margin: 2rem 0;">
+                    <img src="https://media.giphy.com/media/l0amJzVHIAfl7jMDos/giphy.gif" alt="Success" style="max-width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,255,255,0.3);">
+                </div>
+                
+                <p style="font-size: 1.5rem; color: #00ff88; margin-bottom: 1rem; font-weight: 700;">
+                    Welcome to the Winners Club! 🏆
+                </p>
+                
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem;">
+                    Thank you for trusting us with your business transformation!<br>
+                    You're about to save <span style="color: #00ff88; font-weight: 700;">$101,550 EVERY YEAR!</span>
+                </p>
+                
+                <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 136, 0.05)); border-radius: 20px; border: 2px solid #00ff88; margin-bottom: 2rem;">
+                    <p style="font-size: 1.1rem; color: rgba(255,255,255,0.9);">
+                        💰 Your accountant is going to love you<br>
+                        😴 Your employees can finally sleep at night<br>
+                        🚀 Your competitors are already jealous
+                    </p>
+                </div>
+                
+                <p style="font-size: 1.8rem; margin-bottom: 2rem;">
+                    🎊 <strong>LET'S GET STARTED!</strong> 🎊
+                </p>
+                
+                <button onclick="location.reload()" style="
+                    padding: 1rem 3rem;
+                    font-size: 1.2rem;
+                    background: linear-gradient(135deg, #00ffff, #0080ff);
+                    border: none;
+                    border-radius: 50px;
+                    color: #0a0e27;
+                    font-weight: 700;
+                    cursor: pointer;
+                    box-shadow: 0 10px 40px rgba(0, 255, 255, 0.3);
+                ">
+                    Back to Presentation
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- No Page (Hidden Initially) -->
+    <div id="noPage" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1a0a0a 0%, #2a1a1a 50%, #1a0a0a 100%); z-index: 9999; overflow: auto;">
+        <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+            <div class="glass-card" style="max-width: 800px; padding: 3rem; text-align: center; background: rgba(255,255,255,0.05);">
+                <div style="font-size: 5rem; margin-bottom: 2rem;">😢</div>
+                <h1 style="font-size: 3rem; background: linear-gradient(135deg, #ff6b6b, #ff5252); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1.5rem;">
+                    WAIT... REALLY?!
+                </h1>
+                
+                <div style="margin: 2rem 0;">
+                    <img src="https://media.giphy.com/media/l1J9u3TZfpmeDLkD6/giphy.gif" alt="Crying money" style="max-width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(255,107,107,0.3);">
+                </div>
+                
+                <p style="font-size: 1.5rem; color: #ff6b6b; margin-bottom: 1rem; font-weight: 700;">
+                    Your Money is Literally Crying Right Now 💸
+                </p>
+                
+                <div style="padding: 1.5rem; background: rgba(255, 107, 107, 0.1); border-radius: 20px; border: 2px solid #ff6b6b; margin-bottom: 2rem;">
+                    <p style="font-size: 1.8rem; color: #ff6b6b; font-weight: 800; margin-bottom: 1rem;">
+                        YOU JUST SAID NO TO:
+                    </p>
+                    <p style="font-size: 1.3rem; color: rgba(255,255,255,0.9); line-height: 1.8;">
+                        💸 Saving $101,550 per year<br>
+                        💸 That's $277 flying away EVERY DAY<br>
+                        💸 Or $8,462 disappearing EVERY MONTH<br>
+                        💸 In 5 years, that's <span style="color: #ff6b6b; font-weight: 700;">$507,750 GONE!</span>
+                    </p>
+                </div>
+                
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.7); margin-bottom: 2rem;">
+                    Your competitors are probably implementing this right now...<br>
+                    <span style="font-size: 1rem;">Just saying... 🤷‍♂️</span>
+                </p>
+                
+                <div style="padding: 1rem; background: rgba(255, 200, 0, 0.1); border-radius: 15px; margin-bottom: 2rem;">
+                    <p style="color: #feca57; font-size: 1.1rem;">
+                        📞 Fun fact: While you read this, you could have saved $50<br>
+                        ⏰ By tomorrow at this time, you'll have lost another $277
+                    </p>
+                </div>
+                
+                <button onclick="location.reload()" style="
+                    padding: 1rem 3rem;
+                    font-size: 1.2rem;
+                    background: linear-gradient(135deg, #00ff88, #00cc70);
+                    border: none;
+                    border-radius: 50px;
+                    color: #0a0e27;
+                    font-weight: 700;
+                    cursor: pointer;
+                    box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3);
+                    margin-right: 1rem;
+                ">
+                    🤔 Let Me Reconsider...
+                </button>
+                
+                <button onclick="location.reload()" style="
+                    padding: 1rem 2rem;
+                    font-size: 1rem;
+                    background: rgba(255,255,255,0.1);
+                    border: 1px solid rgba(255,255,255,0.3);
+                    border-radius: 50px;
+                    color: rgba(255,255,255,0.7);
+                    cursor: pointer;
+                ">
+                    Back to Presentation
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showYesPage() {
+            document.getElementById('yesPage').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function showNoPage() {
+            document.getElementById('noPage').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+    </script>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">ROI Analysis & Cost Comparison</h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 3rem;">Based on Swedish Market Salaries ($3,600/month average)</p>
+            
+            <div class="comparison-grid">
+                <!-- Chat Support Comparison -->
+                <div class="comparison-card glass-card">
+                    <span class="service-type">💬 Digital Chat Support</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Customer Service Employee</h3>
+                    
+                    <div class="price-comparison">
+                        <div class="price-item">
+                            <div class="price-label">Traditional Employee</div>
+                            <div class="price-value traditional">$37,000/year</div>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-label">AI Chat Bot</div>
+                            <div class="price-value ai-solution">$5,350/year</div>
+                        </div>
+                    </div>
+                    
+                    <div class="savings-badge">
+                        <div class="savings-amount">💵 Save $31,650/year</div>
+                        <div>ROI: <span class="roi-value">590%</span></div>
+                    </div>
+                </div>
+
+                <!-- Call Center Comparison -->
+                <div class="comparison-card glass-card">
+                    <span class="service-type">📞 Call Center Support</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Phone Support Representative</h3>
+                    
+                    <div class="price-comparison">
+                        <div class="price-item">
+                            <div class="price-label">Traditional Employee</div>
+                            <div class="price-value traditional">$33,500/year</div>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-label">AI Calling Bot</div>
+                            <div class="price-value ai-solution">$8,000/year</div>
+                        </div>
+                    </div>
+                    
+                    <div class="savings-badge">
+                        <div class="savings-amount">💵 Save $25,500/year</div>
+                        <div>ROI: <span class="roi-value">320%</span></div>
+                    </div>
+                </div>
+
+                <!-- Multi-Language Support -->
+                <div class="comparison-card glass-card">
+                    <span class="service-type">🌐 Multi-Language Support</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">4-Language Coverage</h3>
+                    
+                    <div class="price-comparison">
+                        <div class="price-item">
+                            <div class="price-label">Multilingual Rep</div>
+                            <div class="price-value traditional">$48,000/year</div>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-label">Language Add-ons</div>
+                            <div class="price-value ai-solution">$3,600/year</div>
+                        </div>
+                    </div>
+                    
+                    <div class="savings-badge">
+                        <div class="savings-amount">💵 Save $44,400/year</div>
+                        <div>ROI: <span class="roi-value">1,230%</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">Advanced AI Capabilities</h2>
+            
+            <div class="features-grid">
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-title">Natural Language Processing</div>
+                    <p style="color: rgba(255,255,255,0.7);">Understands context and intent with 99% accuracy</p>
+                </div>
+                
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-title">Seamless Integration</div>
+                    <p style="color: rgba(255,255,255,0.7);">Works with your existing CRM and support systems</p>
+                </div>
+                
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Real-Time Analytics</div>
+                    <p style="color: rgba(255,255,255,0.7);">Track performance and customer satisfaction metrics</p>
+                </div>
+                
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">⚙️</div>
+                    <div class="feature-title">Self-Learning System</div>
+                    <p style="color: rgba(255,255,255,0.7);">Continuously improves through machine learning</p>
+                </div>
+                
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-title">Enterprise Security</div>
+                    <p style="color: rgba(255,255,255,0.7);">Bank-level encryption and data protection</p>
+                </div>
+                
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">Omnichannel Support</div>
+                    <p style="color: rgba(255,255,255,0.7);">Web, mobile, email, and voice channels</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Demographics -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">Market Demographics & Opportunity</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-value">73%</div>
+                    <div class="stat-label">Swedish businesses need multilingual support</div>
+                </div>
+                
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value">42%</div>
+                    <div class="stat-label">Annual growth in AI adoption</div>
+                </div>
+                
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">89%</div>
+                    <div class="stat-label">Customer preference for instant response</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Transform Your Business?</h2>
+            <p style="color: rgba(255,255,255,0.7); margin-bottom: 2rem; font-size: 1.2rem;">Join the AI revolution and start saving today</p>
+            
+            <a href="#" class="cta-button">Schedule Your Demo</a>
+            
+            <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; color: #00ffff; font-weight: 700;">$101,550</div>
+                    <div style="color: rgba(255,255,255,0.7);">Total Annual Savings</div>
+                    <div style="font-size: 0.9rem; color: rgba(255,255,255,0.5);">(All services combined)</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; color: #00ff88; font-weight: 700;">2-3 Months</div>
+                    <div style="color: rgba(255,255,255,0.7);">Average Payback Period</div>
+                    <div style="font-size: 0.9rem; color: rgba(255,255,255,0.5);">(ROI realized)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="comparison-section" style="padding-bottom: 4rem;">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #00ffff, #0080ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Investment & Payment Structure</h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 3rem; font-size: 1.1rem;">Clear, transparent pricing for maximum ROI</p>
+            
+            <div class="comparison-grid">
+                <!-- Step 1: Deposit -->
+                <div class="comparison-card glass-card" style="grid-column: span 1;">
+                    <span class="service-type" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">STEP 1️⃣ Setup Deposit</span>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #00ffff;">One-Time Setup Fee</h3>
+                    
+                    <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <div style="text-align: center; margin-bottom: 1rem;">
+                            <div style="font-size: 3rem; font-weight: 800; color: #00ff88; text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);">$4,000</div>
+                            <div style="font-size: 1.1rem; color: rgba(255,255,255,0.8); margin-top: 0.5rem;">One-Time Deposit</div>
+                        </div>
+                        
+                        <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem; margin-top: 1rem;">
+                            <div style="font-size: 0.95rem; color: rgba(255,255,255,0.7); margin-bottom: 0.8rem;">✅ System Setup & Integration</div>
+                            <div style="font-size: 0.95rem; color: rgba(255,255,255,0.7); margin-bottom: 0.8rem;">✅ AI Training on Your Business</div>
+                            <div style="font-size: 0.95rem; color: rgba(255,255,255,0.7); margin-bottom: 0.8rem;">✅ Custom Configuration</div>
+                            <div style="font-size: 0.95rem; color: rgba(255,255,255,0.7);">✅ 24/7 Support Access</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #ff6b6b 0%, #f5576c 100%); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">⚠️ NON-REFUNDABLE</div>
+                        <div style="font-size: 0.85rem; margin-top: 0.5rem;">This deposit does NOT include any service months</div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Service Payment -->
+                <div class="comparison-card glass-card" style="grid-column: span 1;">
+                    <span class="service-type" style="background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);">STEP 2️⃣ Monthly Service</span>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #00ffff;">After Deposit - Choose Plan</h3>
+                    
+                    <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px;">
+                        <!-- Month to Month -->
+                        <div style="margin-bottom: 1.2rem; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="font-weight: 600; color: #00ffff;">Month-to-Month</div>
+                                    <div style="font-size: 1.3rem; font-weight: 700; margin: 0.3rem 0;">$1,500/month</div>
+                                    <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">Pay monthly, most flexible</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Month Prepay -->
+                        <div style="margin-bottom: 1.2rem; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="font-weight: 600; color: #00ffff;">3 Months Prepaid</div>
+                                    <div style="font-size: 1.3rem; font-weight: 700; margin: 0.3rem 0;">$4,275 total</div>
+                                    <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">Save $225 (5% off)</div>
+                                </div>
+                                <span style="background: #ff6b6b; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">SAVE 5%</span>
+                            </div>
+                        </div>
+
+                        <!-- 6 Month Prepay -->
+                        <div style="margin-bottom: 1.2rem; padding: 1rem; background: linear-gradient(135deg, rgba(255, 200, 0, 0.05), rgba(255, 200, 0, 0.02)); border-radius: 10px; border: 1px solid rgba(255, 200, 0, 0.3);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="font-weight: 600; color: #feca57;">6 Months Prepaid ⭐</div>
+                                    <div style="font-size: 1.3rem; font-weight: 700; margin: 0.3rem 0;">$8,100 total</div>
+                                    <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">Save $900 (10% off)</div>
+                                </div>
+                                <span style="background: #feca57; color: #0a0e27; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem; font-weight: 700;">RECOMMENDED</span>
+                            </div>
+                        </div>
+
+                        <!-- 12 Month Prepay -->
+                        <div style="padding: 1rem; background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 136, 0.05)); border-radius: 10px; border: 2px solid #00ff88;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="font-weight: 600; color: #00ff88;">12 Months Prepaid</div>
+                                    <div style="font-size: 1.3rem; font-weight: 700; margin: 0.3rem 0; color: #00ff88;">$15,300 total</div>
+                                    <div style="font-size: 0.85rem; color: rgba(255,255,255,0.7);">Save $2,700 (15% off)</div>
+                                </div>
+                                <span style="background: #00ff88; color: #0a0e27; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem; font-weight: 700;">BEST VALUE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="comparison-card glass-card" style="grid-column: span 1;">
+                    <span class="service-type" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">💳 Payment Methods</span>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #00ffff;">How to Pay</h3>
+                    
+                    <!-- USDT Method -->
+                    <div style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 136, 0.05)); border: 2px solid #00ff88; padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 10px; right: 10px; background: #00ff88; color: #0a0e27; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">WE PREFER</div>
+                        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                            <span style="font-size: 2rem; margin-right: 1rem;">₮</span>
+                            <div>
+                                <div style="font-size: 1.3rem; font-weight: 700; color: #00ff88;">USDT (Tether)</div>
+                                <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">Cryptocurrency Payment</div>
+                            </div>
+                        </div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.5rem; color: rgba(255,255,255,0.8);">✓ Instant confirmation</li>
+                            <li style="margin-bottom: 0.5rem; color: rgba(255,255,255,0.8);">✓ No bank delays</li>
+                            <li style="margin-bottom: 0.5rem; color: rgba(255,255,255,0.8);">✓ Secure blockchain</li>
+                            <li style="color: rgba(255,255,255,0.8);">✓ International friendly</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Other Payment Methods -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1rem; border-radius: 12px; text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💵</div>
+                            <div style="font-weight: 600; margin-bottom: 0.3rem;">Cash</div>
+                            <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">In-person payment</div>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1rem; border-radius: 12px; text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💳</div>
+                            <div style="font-weight: 600; margin-bottom: 0.3rem;">Credit Card</div>
+                            <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">+3% processing fee</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 10px; text-align: center;">
+                        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">
+                            <strong>Note:</strong> Prepaid plans require full payment upfront after deposit
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>rem; font-weight: 700;">BEST VALUE - Save 25%</span>
+                            </div>
+                            <div style="font-size: 1.3rem; font-weight: 700; color: #00ff88;">$13,500 upfront</div>
+                            <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem;">Full year prepayment ($1,125/mo)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Total Investment Breakdown -->
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem;" class="glass-card">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #00ffff;">💡 Smart Investment Examples</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                        <div style="font-weight: 600; color: #00ffff; margin-bottom: 0.5rem;">Minimum Start</div>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #fff;">$6,500</div>
+                        <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem;">$5,000 deposit + 1 month</div>
+                    </div>
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                        <div style="font-weight: 600; color: #feca57; margin-bottom: 0.5rem;">Recommended Start</div>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #fff;">$9,050</div>
+                        <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem;">$5,000 deposit + 3 months (10% off)</div>
+                    </div>
+                    <div style="padding: 1rem; background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 136, 0.05)); border-radius: 12px; border: 1px solid #00ff88;">
+                        <div style="font-weight: 600; color: #00ff88; margin-bottom: 0.5rem;">Maximum Value</div>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #00ff88;">$18,500</div>
+                        <div style="font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem;">$5,000 deposit + 12 months (25% off)</div>
+                    </div>
+                </div>
+                <p style="margin-top: 2rem; padding: 1rem; background: rgba(255, 0, 0, 0.1); border: 1px solid rgba(255, 100, 100, 0.3); border-radius: 10px; color: rgba(255,255,255,0.9); font-size: 0.95rem;">
+                    ⚠️ <strong>Important:</strong> The $5,000 initial deposit is non-refundable and required before service activation. All prepayment discounts apply only to monthly service fees, not the deposit.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
